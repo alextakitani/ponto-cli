@@ -17,7 +17,7 @@ import (
 	"github.com/alextakitani/ponto-cli/internal/config"
 	"github.com/alextakitani/ponto-cli/internal/errors"
 	"github.com/alextakitani/ponto-cli/internal/render"
-	"github.com/basecamp/cli/credstore"
+	"github.com/alextakitani/ponto-cli/internal/credstore"
 	"github.com/basecamp/cli/output"
 	"github.com/basecamp/cli/profile"
 	"github.com/itchyny/gojq"

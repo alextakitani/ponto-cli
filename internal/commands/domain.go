@@ -246,16 +246,24 @@ func handleTimerConflict(err error) error {
 	if errors.As(err, &e) && e.HTTPStatus == 409 {
 		return &output.Error{
 			Code:       e.Code,
-			Message:    "timer is already running",
+			Message:    "a timer is already running for this client",
 			HTTPStatus: e.HTTPStatus,
-			Hint:       "Run 'ponto timer status' or 'ponto timer stop'",
+			Hint:       "Run 'ponto timer list' or 'ponto timer stop <id>'",
 		}
 	}
 	return err
 }
 
-func handleNoTimer(err error) error {
+func handleStopError(err error) error {
 	var e *output.Error
+	if errors.As(err, &e) && e.HTTPStatus == 409 {
+		return &output.Error{
+			Code:       e.Code,
+			Message:    "more than one timer is running",
+			HTTPStatus: e.HTTPStatus,
+			Hint:       "Run 'ponto timer list', then 'ponto timer stop <id>'",
+		}
+	}
 	if errors.As(err, &e) && e.HTTPStatus == 404 {
 		return pontoerrors.NewNotFoundError("no timer running")
 	}

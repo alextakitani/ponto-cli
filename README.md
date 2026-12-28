@@ -96,8 +96,9 @@ For the full command surface, run `ponto commands --json` or read
 
 ### Timer semantics worth knowing
 
-- There is at most **one running timer** per user — the server enforces it.
-  Starting a second one returns a clear "timer is already running" error.
+- There is at most **one running timer per client** — the server enforces it.
+  Different clients can run in parallel: `ponto timer list`, `ponto timer stop <id>`.
+  Starting a second one returns a clear "a timer is already running for this client" error.
 - `timer start` without `--project` lets the **server** apply your default
   project. Use `--no-project` to explicitly start without one.
 - Rates are snapshotted per entry when it's created (`rate_cents` +

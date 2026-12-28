@@ -69,7 +69,9 @@ ponto entry list --jq '.context.pagination.has_next'
 
 ## Timer
 
-There is at most one running timer per user. The server enforces this; do not
+There is at most one running timer per client; different clients can run in
+parallel. With several running, `ponto timer stop` needs the id: get it from
+`ponto timer list` and never stop a timer that belongs to another task. The server enforces this; do not
 try to work around `409 timer is already running`.
 
 Start with the user's server-side default project:
@@ -100,8 +102,10 @@ Important project rule:
 Inspect and stop:
 
 ```bash
+ponto timer list
 ponto timer status
 ponto timer stop
+ponto timer stop 42
 ```
 
 `timer status` returns `data: null` and summary `No timer running` when no timer

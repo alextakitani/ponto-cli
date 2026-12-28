@@ -59,6 +59,7 @@ CMD ponto task show
 CMD ponto task unarchive
 CMD ponto task update
 CMD ponto timer
+CMD ponto timer list
 CMD ponto timer start
 CMD ponto timer status
 CMD ponto timer stop
